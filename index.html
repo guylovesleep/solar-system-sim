@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Solar System Simulation</title>
+    <meta name="description" content="A visually stunning interactive 3D simulation of our solar system.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Import Google Fonts for premium typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="ui-container">
+        <h1>Solar System Simulator</h1>
+        <p class="subtitle">Explore the planets. Scroll to zoom, drag to rotate.</p>
+        
+        <div class="controls">
+            <label for="speed-slider">Simulation Speed</label>
+            <input type="range" id="speed-slider" min="0" max="10" step="0.1" value="1">
+            
+            <button id="reset-cam">Reset Camera</button>
+        </div>
+        
+        <div id="planet-info" class="hidden">
+            <h2 id="info-title">Planet</h2>
+            <p id="info-desc">Description</p>
+        </div>
+    </div>
+
+    <!-- Canvas container for Three.js -->
+    <div id="canvas-container"></div>
+
+    <!-- Import Three.js as an ES module -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
